@@ -3,25 +3,45 @@
 import { useState, useEffect } from "react";
 import "./globals.css";
 
-export default function GiftPage() {
+// type cho đom đóm 
+type Firefly = {
+  id: number;
+  top: number;
+  left: number;
+  duration: number;
+};
 
+// type cho con pet chay lung tung
+type Pet = {
+  id: number;
+  x: number;
+  y: number;
+  dx: number;
+  dy: number;
+};
+
+export default function GiftPage() {
   const message =
-    "Nếu hôm nay của Cậu hơi mệt... thì hãy nghỉ một chút nhé. Mọi thứ rồi sẽ ổn thôi 🌿";
+    "Một xíu thui, ráng thêm miếng nữa thoiii, lỡ không có ngày mai saoooooooo.🔥";
 
   const [text, setText] = useState("");
   const [index, setIndex] = useState(0);
   const [reply, setReply] = useState("");
   const [music, setMusic] = useState<string | null>(null);
+  const [pets, setPets] = useState<Pet[]>([]);
+  const [fireflies, setFireflies] = useState<Firefly[]>([]);
+  const icons = ["🐸","🐱","🐰","🐥","🐻","🦋"];
 
-  // tạo đom đóm
-  const [fireflies] = useState(
-    Array.from({ length: 20 }, (_, i) => ({
+  useEffect(() => {
+    const data: Firefly[] = Array.from({ length: 5 }, (_, i) => ({
       id: i,
       top: Math.random() * 100,
       left: Math.random() * 100,
       duration: 8 + Math.random() * 10
-    }))
-  );
+    }));
+
+    setFireflies(data);
+  }, []);
 
   // typing effect
   useEffect(() => {
@@ -33,7 +53,46 @@ export default function GiftPage() {
 
       return () => clearTimeout(timeout);
     }
-  }, [index, message]);
+  }, [index]);
+
+  useEffect(() => {
+  const data: Pet[] = Array.from({ length: 50 }, (_, i) => ({
+    id: i,
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    dx: (Math.random() - 0.5) * 2, 
+    dy: (Math.random() - 0.5) * 2
+  }));
+
+    setPets(data);
+  }, []);
+
+  useEffect(() => {
+  const interval = setInterval(() => {
+    setPets((prev) =>
+      prev.map((p) => {
+        let newX = p.x + p.dx * 2;
+        let newY = p.y + p.dy * 2;
+
+      
+        if (newX < 0 || newX > window.innerWidth - 40) {
+          p.dx *= -1;
+        }
+        if (newY < 0 || newY > window.innerHeight - 40) {
+          p.dy *= -1;
+        }
+
+        return {
+          ...p,
+          x: p.x + p.dx * 2,
+          y: p.y + p.dy * 2
+        };
+      })
+    );
+  }, 30);
+
+  return () => clearInterval(interval);
+}, []);
 
   return (
     <main className="container">
@@ -54,27 +113,30 @@ export default function GiftPage() {
 
       <h1 className="title">Gửi Cậu một chút bình yên ✨</h1>
 
-      <p className="typing">{text}</p>
+      <p className="typing">
+        {text}
+        <span className="cursor">|</span>
+      </p>
 
       {/* lựa chọn */}
       <div className="choices">
 
         <button
           onClick={() => {
-            setReply("Mình biết Cậu đang cố gắng rất nhiều. Cậu làm tốt lắm rồi 🌼");
+            setReply("Ngầu đéch, cũng xa hơn trước ròi đó🌼");
             setMusic("https://open.spotify.com/embed/track/6D94p9ASguBcYlDC0o56vx");
           }}
         >
-          🌼 Mình ổn
+          🌼 Nay cũng được
         </button>
 
         <button
           onClick={() => {
-            setReply("Nếu hôm nay hơi mệt thì hãy nghỉ ngơi nhé, tặng cậu bài hát, chọn nó và nhắm mắt lại nhé. Ngày mai mình đi tiếp 🌙");
+            setReply("Tưởng thế nào, lêu lêu, không có \"Giá như\" nào đâu nha 😎 nghỉ chút rồi làm tiếp nhóo");
             setMusic("https://open.spotify.com/embed/track/7mmv1yWFaRB5pacJkND3zf");
           }}
         >
-          🌙 Mình hơi mệt
+          🌙 Cho mệt chúc
         </button>
 
       </div>
@@ -98,8 +160,21 @@ export default function GiftPage() {
         />
       )}
 
+      {/* pet */}
+      {pets.map((p) => (
+        <div
+          key={p.id}
+          className="pet"
+          style={{
+            transform: `translate(${p.x}px, ${p.y}px)`
+          }}
+        >
+          {icons[p.id % icons.length]}
+        </div>
+      ))}
+
       <div className="footer">
-        🌾 Hôm nay trời vẫn đẹp mà.
+        🌾 "Sonder" mặc kệ họ nhá, mình cứ phải là đi thôi.
       </div>
 
     </main>

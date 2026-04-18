@@ -1,191 +1,94 @@
-/* reset mặc định trình duyệt */
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+.container {
+  text-align: center;
+  padding: 40px;
+  color: white;
+  background: #0f172a;
+  min-height: 100vh;
+  overflow: hidden;
+
+  animation: breathe 6s infinite ease-in-out;
 }
 
-body{
-  height:100vh;
-  font-family: "Quicksand", sans-serif;
-
-  background: linear-gradient(
-    180deg,
-    #fdf6ec,
-    #e9f5db
-  );
-
-  display:flex;
-  justify-content:center;
-  align-items:center;
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.01); }
 }
 
-
-/* container chính */
-
-.container{
-
-  width:600px;
-  max-width:90%;
-
-  padding:40px;
-
-  border-radius:30px;
-
-  background:rgba(255,255,255,0.65);
-
-  backdrop-filter: blur(15px);
-
-  text-align:center;
-
-  animation:fadeIn 2s ease;
-
+/* đom đóm */
+.fireflies span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #facc15;
+  border-radius: 50%;
+  animation: fly linear infinite, glow 2s ease-in-out infinite;
 }
 
-
-/* tiêu đề */
-
-.title{
-  margin-top:20px;
-  font-size:32px;
-  color:#5a6d57;
+@keyframes fly {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100vh); }
 }
 
-
-/* typing text */
-
-.typing{
-  margin-top:25px;
-  font-size:20px;
-  line-height:1.6;
-  color:#444;
-
-  min-height:70px;
+@keyframes glow {
+  0%,100% { opacity: 0.2; }
+  50% { opacity: 1; }
 }
 
+/* typing */
+.typing {
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+.cursor {
+  margin-left: 4px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%,50%,100% { opacity: 1; }
+  25%,75% { opacity: 0; }
+}
+
+/* button */
+button {
+  margin: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.05);
+  filter: brightness(1.2);
+}
 
 /* quote */
-
-.quote{
-
-  margin-top:35px;
-
-  padding:12px 20px;
-
-  border-radius:20px;
-
-  background:rgba(255,255,255,0.8);
-
-  color:#6b7c65;
-
-  font-size:17px;
-
+.quote {
+  margin-top: 20px;
+  font-style: italic;
 }
 
-
-/* footer */
-
-.footer{
-
-  margin-top:35px;
-
-  font-size:14px;
-
-  color:#888;
-
+/* pet */
+.pet {
+  position: fixed;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.1s linear;
 }
 
-
-/* spotify */
-
-iframe{
-  margin-bottom:20px;
+@keyframes idle {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
 }
 
-.choices{
-  margin-top:30px;
-  display:flex;
-  gap:15px;
-  justify-content:center;
-}
-
-.choices button{
-
-  padding:10px 18px;
-
-  border:none;
-
-  border-radius:20px;
-
-  background:#e8efe3;
-
-  color:#5a6d57;
-
-  font-size:16px;
-
-  cursor:pointer;
-
-  transition:0.3s;
-}
-
-.choices button:hover{
-
-  transform:translateY(-2px);
-
-  background:#dce8d2;
-
-}
-.fireflies{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:1;
-}
-
-.fireflies span{
-  position:absolute;
-
-  width:6px;
-  height:6px;
-
-  border-radius:50%;
-
-  background:#fff6a5;
-
-  box-shadow:
-    0 0 6px #fff6a5,
-    0 0 12px #ffe066,
-    0 0 20px #ffd43b;
-
-  animation:fly linear infinite, glow 2s ease-in-out infinite;
-}
-
-@keyframes fly{
-  0%{ transform:translateY(0); }
-  50%{ transform:translateY(-120px); }
-  100%{ transform:translateY(0); }
-}
-
-@keyframes glow{
-  0%,100%{ opacity:0.3; }
-  50%{ opacity:1; }
-}
-
-
-/* animation */
-
-@keyframes fadeIn{
-
-  from{
-    opacity:0;
-    transform:translateY(15px);
-    filter:blur(10px);
-  }
-
-  to{
-    opacity:1;
-    transform:translateY(0);
-    filter:blur(0);
-  }
-
+@keyframes wander {
+  0% { right: 20px; bottom: 20px; }
+  25% { right: 50px; bottom: 40px; }
+  50% { right: 30px; bottom: 70px; }
+  75% { right: 60px; bottom: 30px; }
+  100% { right: 20px; bottom: 20px; }
 }
